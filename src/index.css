@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+@keyframes sweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.sweep-animation {
+  animation: sweep 2s ease-in-out infinite;
+}
+
+/* WORD REVEAL BASE */
+/* Word reveal */
+.reveal-word {
+  opacity: 0;
+  transform: translateY(40px);
+}
+
+.reveal-word.active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: all 0.6s ease;
+}
+
+/* Gold sweep */
+.gold-sweep {
+  position: relative;
+  overflow: hidden;
+}
+
+.gold-sweep::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 120%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent 0%,
+    rgba(245, 158, 11, 0.4) 50%,
+    transparent 100%
+  );
+  transform: skewX(-20deg);
+}
+
+.gold-sweep.active::after {
+  animation: sweep 1.2s ease forwards;
+}
+
+@keyframes sweep {
+  100% {
+    left: 120%;
+  }
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-15px); }
+  100% { transform: translateY(0px); }
+}
+
+@keyframes floatSlow {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-25px); }
+  100% { transform: translateY(0px); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: floatSlow 10s ease-in-out infinite;
+}
+
+/* ---------- UPDATED SCROLL SPEED ---------- */
+
+/* ---------- SCROLL ANIMATION ---------- */
+
+@keyframes scroll-left {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* Desktop only auto scroll */
+@media (min-width: 769px) {
+  .animate-scroll {
+    animation: scroll-left 18s linear infinite;
+  }
+
+  .animate-scroll:hover {
+    animation-play-state: paused;
+  }
+}
